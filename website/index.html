@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>獅山 OS / LionRock OS — 香港舊機續命系統</title>
+<meta name="description" content="為香港舊電腦續命：通用 ISO、Live 試用、自動驅動中心、中英雙語、安全中心。原型 ISO 0.1 已建成，尚未公開下載。">
+<style>
+:root{--bg:#f7f9fb;--fg:#17202a;--muted:#5b6b7a;--card:#fff;--accent:#0b6e99;--accent2:#0a4d6e;--border:#dbe4ec;--warn:#fff4e0;--warnb:#e0a100}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7;font-size:17px}
+body.large{font-size:21px}
+a{color:var(--accent)}a:focus,button:focus{outline:3px solid var(--warnb);outline-offset:2px}
+header{position:sticky;top:0;background:rgba(255,255,255,.95);border-bottom:1px solid var(--border);z-index:10}
+.nav{max-width:1080px;margin:auto;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;padding:.7rem 1rem}
+.logo{font-weight:800;font-size:1.15rem;margin-right:auto}.logo small{color:var(--muted);font-weight:400}
+.nav a{text-decoration:none;color:var(--fg);padding:.25rem .4rem}
+.btn{border:1px solid var(--accent);background:#fff;color:var(--accent2);border-radius:999px;padding:.35rem .9rem;cursor:pointer;font:inherit}
+.btn.primary{background:var(--accent);color:#fff}
+main{max-width:1080px;margin:auto;padding:0 1rem 3rem}
+.hero{padding:3.2rem 0 2rem;text-align:center}
+.hero h1{font-size:2.4rem;line-height:1.3;margin:.4rem 0}
+.hero p{color:var(--muted);max-width:42rem;margin:.6rem auto}
+.badge{display:inline-block;background:var(--warn);border:1px solid var(--warnb);border-radius:999px;padding:.2rem .9rem;font-size:.9rem}
+section{padding:2rem 0 0}h2{font-size:1.6rem;border-left:5px solid var(--accent);padding-left:.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem}
+.card h3{margin:.2rem 0 .4rem}.card p{margin:0;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid var(--border);padding:.55rem .7rem;text-align:left}
+.notice{background:var(--warn);border:1px solid var(--warnb);border-radius:14px;padding:1.1rem}
+details{background:#fff;border:1px solid var(--border);border-radius:12px;padding:.8rem 1rem;margin:.6rem 0}
+summary{cursor:pointer;font-weight:700}
+footer{border-top:1px solid var(--border);color:var(--muted);padding:1.5rem 1rem;text-align:center}
+@media(max-width:640px){.hero h1{font-size:1.8rem}.nav{gap:.2rem .5rem}}
+</style>
+</head>
+<body>
+<header><nav class="nav" aria-label="主選單 Main menu">
+<span class="logo">獅山 OS <small>LionRock OS</small></span>
+<a href="#features" data-zh="功能" data-en="Features">功能</a>
+<a href="#hardware" data-zh="舊機／平板" data-en="Old PCs / Tablets">舊機／平板</a>
+<a href="#drivers" data-zh="驅動中心" data-en="Driver Centre">驅動中心</a>
+<a href="#security" data-zh="安全" data-en="Security">安全</a>
+<a href="#live" data-zh="Live 試用" data-en="Live Trial">Live 試用</a>
+<a href="#download" data-zh="下載" data-en="Download">下載</a>
+<a href="#faq" data-zh="支援／常見問題" data-en="Support / FAQ">支援／常見問題</a>
+<button class="btn" id="langBtn" type="button">English</button>
+<button class="btn" id="largeBtn" type="button" data-zh="大字模式" data-en="Large text">大字模式</button>
+</nav></header>
+<main>
+<div class="hero">
+<span class="badge" data-zh="原型 ISO 0.1 已建成 · 尚未公開下載" data-en="Prototype ISO 0.1 built · Not yet for public download">原型 ISO 0.1 已建成 · 尚未公開下載</span>
+<h1 data-zh="舊電腦未壞，唔好咁快掉。" data-en="Your old computer still works. Don't throw it away yet.">舊電腦未壞，唔好咁快掉。</h1>
+<p data-zh="獅山 OS為香港一般舊機用戶而設：通用 ISO、Live 試用後安裝、自動驅動中心、繁體中文（香港）＋英文、Wine 運行部分 Windows 軟件、安全中心同 endpoint 防護。" data-en="LionRock OS is built for Hong Kong's general old-PC users: one universal ISO, live trial before installing, an automatic driver centre, Traditional Chinese (HK) + English, Wine for some Windows apps, a security centre and endpoint protection.">獅山 OS為香港一般舊機用戶而設：通用 ISO、Live 試用後安裝、自動驅動中心、繁體中文（香港）＋英文、Wine 運行部分 Windows 軟件、安全中心同 endpoint 防護。</p>
+<p><a class="btn primary" href="#live" data-zh="了解 Live 試用" data-en="How live trial works">了解 Live 試用</a>
+<a class="btn" href="#download" data-zh="下載狀態" data-en="Download status">下載狀態</a></p>
+</div>
+
+<section id="features"><h2 data-zh="功能" data-en="Features">功能</h2><div class="grid">
+<div class="card"><h3 data-zh="香港化中英雙語" data-en="Hong Kong bilingual">香港化中英雙語</h3><p data-zh="繁體中文（香港）＋ English，倉頡／速成／粵拼／普通話拼音，香港日期、貨幣、時區。" data-en="Traditional Chinese (HK) + English, Cangjie / Quick / Jyutping / Pinyin, HK date, currency and timezone.">繁體中文（香港）＋ English，倉頡／速成／粵拼／普通話拼音，香港日期、貨幣、時區。</p></div>
+<div class="card"><h3 data-zh="Windows 軟件" data-en="Windows software">Windows 軟件</h3><p data-zh="Wine 輕量模式運行部分 .exe／.msi；相容中心先判斷原生／網頁／Wine／不支援。完整 Windows 虛擬機第二階段，需自備授權。" data-en="Wine runs some .exe / .msi apps; the compatibility centre checks native / web / Wine first. Full Windows VM is phase two, bring your own licence.">Wine 輕量模式運行部分 .exe／.msi；相容中心先判斷原生／網頁／Wine／不支援。完整 Windows 虛擬機第二階段，需自備授權。</p></div>
+<div class="card"><h3 data-zh="裝機後清單" data-en="Post-install checklist">裝機後清單</h3><p data-zh="首次開機勾選必裝軟件，按硬件建議 2GB 輕量／4GB 標準／8GB+ 完整包，可稍後再裝，唔塞垃圾軟件。" data-en="Pick essential software on first boot: light (2GB) / standard (4GB) / full (8GB+) bundles, install later, no bloatware.">首次開機勾選必裝軟件，按硬件建議 2GB 輕量／4GB 標準／8GB+ 完整包，可稍後再裝，唔塞垃圾軟件。</p></div>
+<div class="card"><h3 data-zh="簡易模式" data-en="Simple mode">簡易模式</h3><p data-zh="大字、大圖示、高對比、任務式桌面，適合長者／SEN；舊機自動輕量調校。" data-en="Large text and icons, high contrast, task-based desktop for elderly/SEN users; automatic light tuning for old PCs.">大字、大圖示、高對比、任務式桌面，適合長者／SEN；舊機自動輕量調校。</p></div>
+</div></section>
+
+<section id="hardware"><h2 data-zh="舊機／平板" data-en="Old PCs & Tablets">舊機／平板</h2>
+<table><thead><tr><th data-zh="級別" data-en="Tier">級別</th><th data-zh="硬件" data-en="Hardware">硬件</th><th data-zh="模式" data-en="Mode">模式</th></tr></thead><tbody>
+<tr><td data-zh="舊機續命" data-en="Old-PC revival">舊機續命</td><td>64-bit · 2GB RAM · 20GB</td><td data-zh="輕量模式" data-en="Light">輕量模式</td></tr>
+<tr><td data-zh="一般舊電腦" data-en="General old PC">一般舊電腦</td><td>4GB RAM · 64GB SSD</td><td data-zh="標準／簡易" data-en="Standard / Simple">標準／簡易</td></tr>
+<tr><td data-zh="舒服使用" data-en="Comfortable">舒服使用</td><td>8GB RAM · 128GB SSD</td><td data-zh="標準 + Wine" data-en="Standard + Wine">標準 + Wine</td></tr>
+<tr><td>Windows 平板／2-in-1</td><td>Intel/AMD 64-bit · 觸控 Touch · 4GB+</td><td data-zh="平板觸控模式" data-en="Tablet touch mode">平板觸控模式</td></tr>
+<tr><td>Android 平板 Tablet</td><td data-zh="逐型號" data-en="Per model">逐型號</td><td data-zh="實驗支援" data-en="Experimental">實驗支援</td></tr>
+<tr><td>iPad</td><td>—</td><td data-zh="不能安裝為主系統" data-en="Cannot install as main OS">不能安裝為主系統</td></tr>
+</tbody></table>
+<p data-zh="32-bit-only 電腦不在第一版主線。安裝前檢查會老實顯示適合／勉強／不適合。" data-en="32-bit-only PCs are out of scope for v1. The pre-install check honestly reports suitable / marginal / unsuitable.">32-bit-only 電腦不在第一版主線。安裝前檢查會老實顯示適合／勉強／不適合。</p></section>
+
+<section id="drivers"><h2 data-zh="自動驅動中心" data-en="Automatic Driver Centre">自動驅動中心</h2><div class="grid">
+<div class="card"><h3 data-zh="預載 firmware" data-en="Firmware preloaded">預載 firmware</h3><p data-zh="Intel／Realtek／Broadcom／Atheros Wi-Fi、AMD 顯示、藍牙、音訊、CPU microcode，開機先連到網絡。" data-en="Intel / Realtek / Broadcom / Atheros Wi-Fi, AMD graphics, Bluetooth, audio and CPU microcode — connect first, then update.">Intel／Realtek／Broadcom／Atheros Wi-Fi、AMD 顯示、藍牙、音訊、CPU microcode，開機先連到網絡。</p></div>
+<div class="card"><h3 data-zh="只用可信來源" data-en="Trusted sources only">只用可信來源</h3><p data-zh="首次開機偵測硬件，只從 Debian 官方簽署軟件庫、non-free-firmware、fwupd 安裝，唔亂下載網站驅動。" data-en="Detects hardware on first boot and installs only from signed Debian, non-free-firmware and fwupd sources.">首次開機偵測硬件，只從 Debian 官方簽署軟件庫、non-free-firmware、fwupd 安裝，唔亂下載網站驅動。</p></div>
+<div class="card"><h3 data-zh="逐項報告可回退" data-en="Honest status, rollback">逐項報告可回退</h3><p data-zh="正常／已修復／需重啟／不支援／未測試逐項顯示；安裝前記錄狀態，失敗可還原。" data-en="Per-item status: OK / fixed / restart needed / unsupported / untested, with rollback if anything fails.">正常／已修復／需重啟／不支援／未測試逐項顯示；安裝前記錄狀態，失敗可還原。</p></div>
+</div></section>
+
+<section id="security"><h2 data-zh="安全中心與 Endpoint" data-en="Security Centre & Endpoint">安全中心與 Endpoint</h2><div class="grid">
+<div class="card"><h3 data-zh="預設安全" data-en="Secure by default">預設安全</h3><p data-zh="防火牆開啟、入站拒絕、簽署更新、沙盒、未知程式警告、Wine 隔離、遙測關閉、防騙提示。" data-en="Firewall on, inbound denied, signed updates, sandboxing, unknown-app warnings, Wine isolation, telemetry off, anti-scam prompts.">防火牆開啟、入站拒絕、簽署更新、沙盒、未知程式警告、Wine 隔離、遙測關閉、防騙提示。</p></div>
+<div class="card"><h3 data-zh="家庭免費" data-en="Home free">家庭免費</h3><p data-zh="內置安全中心＋可選免費／開源掃描，標明效能與限制。" data-en="Built-in security centre plus optional free/open-source scanning, limits labelled.">內置安全中心＋可選免費／開源掃描，標明效能與限制。</p></div>
+<div class="card"><h3 data-zh="學校／教會管理" data-en="School & church managed">學校／教會管理</h3><p data-zh="集中管理、統一更新、批量部署方向。" data-en="Central management, unified updates, bulk deployment direction.">集中管理、統一更新、批量部署方向。</p></div>
+<div class="card"><h3 data-zh="公司 EDR 授權" data-en="Company EDR licence">公司 EDR 授權</h3><p data-zh="自備授權與主控台，官方 agent 入口；唔預裝試用、唔綁定廠商。" data-en="Bring your own licence and console via official agent entry; no bundled trials, no vendor lock-in.">自備授權與主控台，官方 agent 入口；唔預裝試用、唔綁定廠商。</p></div>
+</div></section>
+
+<section id="live"><h2 data-zh="Live 試用，滿意先安裝" data-en="Try live, install when ready">Live 試用，滿意先安裝</h2>
+<ol>
+<li data-zh="USB 開機，揀「試用 Try」——不改硬盤，不郁 Windows 同檔案。" data-en="Boot from USB and choose Try — your disk and Windows stay untouched.">USB 開機，揀「試用 Try」——不改硬盤，不郁 Windows 同檔案。</li>
+<li data-zh="試 Wi-Fi、觸控、筆、音訊、相機、打印、輸入法，睇驅動中心報告。" data-en="Test Wi-Fi, touch, pen, audio, camera, printing and input methods; check the driver report.">試 Wi-Fi、觸控、筆、音訊、相機、打印、輸入法，睇驅動中心報告。</li>
+<li data-zh="滿意先按桌面「安裝到硬盤」，可雙系統；全碟安裝有強警告同備份確認。" data-en="Install from the desktop when satisfied; dual-boot supported, full-disk install warns strongly.">滿意先按桌面「安裝到硬盤」，可雙系統；全碟安裝有強警告同備份確認。</li>
+<li data-zh="唔滿意關機拔 USB，原有 Windows 照常。" data-en="Not happy? Shut down, remove USB, Windows boots as before.">唔滿意關機拔 USB，原有 Windows 照常。</li>
+</ol></section>
+
+<section id="download"><h2 data-zh="下載" data-en="Download">下載</h2>
+<div class="notice"><strong data-zh="原型 ISO 未公開，暫不可下載。" data-en="Prototype ISO is not public yet — no download available.">原型 ISO 未公開，暫不可下載。</strong>
+<p data-zh="正式發佈時會在此提供 ISO、SHA256 校驗碼、支援期同安裝說明。請勿從其他網站下載聲稱是本系統的檔案。" data-en="When released, the ISO, SHA256 checksum, support period and install guide will appear here. Do not download claimed copies from other sites.">正式發佈時會在此提供 ISO、SHA256 校驗碼、支援期同安裝說明。請勿從其他網站下載聲稱是本系統的檔案。</p></div></section>
+
+<section id="faq"><h2 data-zh="支援／常見問題" data-en="Support / FAQ">支援／常見問題</h2>
+<details><summary data-zh="所有 Windows 軟件都行到？" data-en="Do all Windows apps work?">所有 Windows 軟件都行到？</summary><p data-zh="唔保證。Wine 逐個程式不同，相容中心會先判斷；完整 Windows 模式第二階段，需自備授權。" data-en="No guarantee. Wine varies per app; the compatibility centre checks first. Full Windows mode is phase two with your own licence.">唔保證。Wine 逐個程式不同，相容中心會先判斷；完整 Windows 模式第二階段，需自備授權。</p></details>
+<details><summary data-zh="會唔會洗走我啲檔案？" data-en="Will it erase my files?">會唔會洗走我啲檔案？</summary><p data-zh="Live 試用不改硬盤。安裝前有備份檢查同警告，可選雙系統。" data-en="Live trial touches nothing. Install checks backups first and supports dual-boot.">Live 試用不改硬盤。安裝前有備份檢查同警告，可選雙系統。</p></details>
+<details><summary data-zh="授權定咗未？" data-en="Is the licence final?">授權定咗未？</summary><p data-zh="名稱已定為獅山 OS / LionRock OS；商標查核同授權待定，公開前會公佈。" data-en="The name is LionRock OS; trademark checks and the licence are to be completed before release.">名稱已定為獅山 OS / LionRock OS；商標查核同授權待定，公開前會公佈。</p></details>
+<details><summary data-zh="點樣求助？" data-en="How do I get help?">點樣求助？</summary><p data-zh="系統內置離線說明；正式公開後此頁會列支援渠道。切勿向陌生人提供密碼或驗證碼。" data-en="Offline help is built in; support channels will be listed here at launch. Never give passwords or codes to strangers.">系統內置離線說明；正式公開後此頁會列支援渠道。切勿向陌生人提供密碼或驗證碼。</p></details>
+</section>
+</main>
+<footer><p data-zh="獅山 OS / LionRock OS · 原型 ISO 0.1 已建成，尚未公開下載 · 商標查核同授權待定" data-en="LionRock OS · Prototype ISO 0.1 built, not yet for public download · Trademark checks and licence pending">獅山 OS / LionRock OS · 原型 ISO 0.1 已建成，尚未公開下載 · 商標查核同授權待定</p></footer>
+<script>
+let lang='zh';
+const langBtn=document.getElementById('langBtn');
+langBtn.addEventListener('click',()=>{
+  lang=lang==='zh'?'en':'zh';
+  document.querySelectorAll('[data-zh]').forEach(el=>{el.textContent=el.dataset[lang];});
+  document.documentElement.lang=lang==='zh'?'zh-Hant-HK':'en';
+  langBtn.textContent=lang==='zh'?'English':'繁體中文';
+});
+document.getElementById('largeBtn').addEventListener('click',()=>document.body.classList.toggle('large'));
+</script>
+</body>
+</html>
