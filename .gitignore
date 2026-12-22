@@ -1,0 +1,29 @@
+# ISO / disk images — never commit
+*.iso
+*.img
+*.qcow2
+*.vdi
+*.vmdk
+
+# Build artefacts
+build/
+out/
+*.deb
+*.rpm
+squashfs-root/
+
+# Secrets / local config
+.env
+*.env
+credentials*
+*secret*
+*.pem
+*.key
+id_rsa*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*~
