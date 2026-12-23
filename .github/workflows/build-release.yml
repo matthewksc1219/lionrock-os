@@ -1,0 +1,115 @@
+name: Build and release LionRock OS test ISO
+
+# Reproducible CI build of the public test ISO, then a GitHub pre-release.
+# Triggers: manual dispatch, or pushing a v*-test tag (e.g. v0.1-test).
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (asset name LionRockOS-<version>-amd64.iso)"
+        required: true
+        default: "0.1-test"
+  push:
+    tags:
+      - "v*-test"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      VERSION: ${{ github.event.inputs.version || '0.1-test' }}
+      APT_CACHE_DIR: ${{ github.workspace }}/.apt-cache
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Derive version from tag (tag push overrides input default)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: Free disk space
+        run: |
+          set -euo pipefail
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          sudo docker image prune -af || true
+          df -h /
+
+      - name: Cache apt .deb downloads
+        uses: actions/cache@v4
+        with:
+          path: .apt-cache
+          key: apt-debs-trixie-${{ hashFiles('build/packages.txt') }}
+          restore-keys: apt-debs-trixie-
+
+      - name: Build ISO (debootstrap + apt chroot + overlay + squashfs + GRUB)
+        run: bash build/build-iso.sh
+
+      - name: QEMU boot check (serial log to graphical.target + screenshot)
+        run: |
+          set -euo pipefail
+          python3 build/qemu-check.py \
+            "dist/LionRockOS-${VERSION}-amd64.iso" \
+            .ci-work/vmlinuz .ci-work/initrd.img dist
+
+      - name: Append CI build provenance to release notes
+        run: |
+          set -euo pipefail
+          {
+            echo ""
+            echo "## CI 建置資料 CI build provenance"
+            echo "- Built by GitHub Actions from commit ${GITHUB_SHA} on $(date -u +%Y-%m-%dT%H:%M:%SZ)."
+            echo "- QEMU check: serial log reached graphical.target/SDDM (see qemu-serial.log); screenshot attached (qemu-screenshot.ppm)."
+            echo "- CI ISO is not byte-identical to the locally verified prototype; package versions follow Debian trixie at build time."
+          } >> dist/RELEASE-NOTES.md
+          ls -lh dist/
+
+      - name: Upload build artefacts (also kept if release step fails)
+        uses: actions/upload-artifact@v4
+        with:
+          name: lionrock-os-${{ env.VERSION }}
+          path: |
+            dist/LionRockOS-${{ env.VERSION }}-amd64.iso
+            dist/SHA256SUMS.txt
+            dist/RELEASE-NOTES.md
+            dist/AUDIT.md
+            dist/LICENCES.md
+            dist/package-list.txt
+            dist/qemu-serial.log
+            dist/qemu-screenshot.ppm
+          retention-days: 14
+
+      - name: Create / update pre-release with ISO assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="v${VERSION}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" --clobber \
+              "dist/LionRockOS-${VERSION}-amd64.iso" \
+              dist/SHA256SUMS.txt dist/RELEASE-NOTES.md dist/AUDIT.md \
+              dist/LICENCES.md dist/package-list.txt \
+              dist/qemu-serial.log dist/qemu-screenshot.ppm
+            gh release edit "$TAG" --prerelease \
+              --title "獅山 OS LionRock OS ${VERSION} 公開測試版 Public Test" \
+              --notes-file dist/RELEASE-NOTES.md
+          else
+            gh release create "$TAG" --prerelease \
+              --title "獅山 OS LionRock OS ${VERSION} 公開測試版 Public Test" \
+              --notes-file dist/RELEASE-NOTES.md \
+              "dist/LionRockOS-${VERSION}-amd64.iso" \
+              dist/SHA256SUMS.txt dist/RELEASE-NOTES.md dist/AUDIT.md \
+              dist/LICENCES.md dist/package-list.txt \
+              dist/qemu-serial.log dist/qemu-screenshot.ppm
+          fi
+          gh release view "$TAG" --json url,tagName,isPrerelease \
+            --jq '"Release: \(.url) tag=\(.tagName) prerelease=\(.isPrerelease)"'
