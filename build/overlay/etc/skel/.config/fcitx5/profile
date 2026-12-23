@@ -1,0 +1,27 @@
+[Groups/0]
+Name=Default
+Default Layout=us
+DefaultIM=cangjie5
+
+[Groups/0/Items/0]
+Name=keyboard-us
+Layout=
+
+[Groups/0/Items/1]
+Name=cangjie5
+Layout=
+
+[Groups/0/Items/2]
+Name=quick5
+Layout=
+
+[Groups/0/Items/3]
+Name=jyutping-table
+Layout=
+
+[Groups/0/Items/4]
+Name=pinyin
+Layout=
+
+[GroupOrder]
+0=Default
