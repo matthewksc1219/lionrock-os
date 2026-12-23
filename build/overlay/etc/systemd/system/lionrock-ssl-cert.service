@@ -1,0 +1,10 @@
+[Unit]
+Description=Generate local snakeoil certificate (per-machine)
+ConditionPathExists=!/etc/ssl/private/ssl-cert-snakeoil.key
+Before=cups.service
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/make-ssl-cert generate-default-snakeoil --force-overwrite
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target
