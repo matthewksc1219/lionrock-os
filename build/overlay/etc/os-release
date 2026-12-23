@@ -1,0 +1,7 @@
+PRETTY_NAME="LionRock OS 獅山 OS Prototype (Debian 13 based)"
+NAME="LionRock OS 獅山 OS Prototype"
+ID=hkos
+ID_LIKE=debian
+VERSION_ID="0.1"
+VERSION="0.1 prototype"
+HOME_URL="https://www.debian.org"
