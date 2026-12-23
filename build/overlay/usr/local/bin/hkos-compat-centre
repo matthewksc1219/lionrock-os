@@ -1,0 +1,11 @@
+#!/bin/bash
+# Windows 軟件相容中心 (text prototype): native / web / Wine guidance
+cat <<'EOF'
+=== Windows 軟件相容中心 Compatibility Centre ===
+1. 先找 Linux 原生版 (軟件中心搜尋) — 最穩定
+2. 其次用網頁版 (Office/Zoom/Teams 等多數有網頁版)
+3. 小工具/舊軟件：雙擊 .exe 用 Wine 試 (來源必須可信)
+4. 大型專業軟件 (完整 Office/Adobe)：第一版未必支援，第二階段真 Windows 模式
+防騙：未知 .exe 不要開；不要提供密碼/驗證碼；遠端支援只可由你主動開啟。
+EOF
+[ -n "${1:-}" ] && echo "你選擇的檔案 File: $1 — 可用 hkos-open-exe 以 Wine 開啟。"

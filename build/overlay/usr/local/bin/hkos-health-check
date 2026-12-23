@@ -1,0 +1,8 @@
+#!/bin/bash
+echo "=== 硬件健康檢查 Hardware Health ==="
+free -h; echo; df -h / /home 2>/dev/null; echo
+lsblk -d -o NAME,SIZE,ROTA,MODEL 2>/dev/null
+for b in /sys/class/power_supply/BAT*; do [ -e "$b/capacity" ] && echo "電池 Battery: $(cat $b/capacity)% $(cat $b/status 2>/dev/null)"; done
+command -v sensors >/dev/null && sensors 2>/dev/null | head -20
+command -v smartctl >/dev/null && echo "SSD 健康：需要管理員權限執行 smartctl -H /dev/<disk>（驅動中心可協助）"
+uptime

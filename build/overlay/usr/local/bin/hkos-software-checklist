@@ -1,0 +1,38 @@
+#!/bin/bash
+# 裝機後必裝軟件清單 Post-install essential software checklist (bilingual)
+# 只從 Debian 官方簽署軟件庫安裝；不裝廣告/試用垃圾軟件。
+RAM_MB=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo)
+if [ "$RAM_MB" -lt 3500 ]; then BUNDLE="輕量包 Light (2GB)"; elif [ "$RAM_MB" -lt 7500 ]; then BUNDLE="標準包 Standard (4GB)"; else BUNDLE="完整包 Full (8GB+)"; fi
+echo "=== 必裝軟件清單 Essential Software Checklist ==="
+echo "硬件建議 Hardware suggestion: $BUNDLE (RAM ${RAM_MB}MB)"
+echo "格式：分類 | 軟件 | 用途 | 舊機適合 | 類型 | 已安裝?"
+check(){ dpkg -s "$1" >/dev/null 2>&1 && echo "已安裝 installed" || echo "未安裝 not installed"; }
+while IFS='|' read -r cat pkg name use old type; do
+  printf "%s | %s | %s | 舊機:%s | %s | %s\n" "$cat" "$name" "$use" "$old" "$type" "$(check $pkg)"
+done <<'LIST'
+必需 Essential|firefox-esr|瀏覽器 Browser|適合 yes|原生 native
+必需 Essential|libreoffice-writer|文書 Writer|適合 yes|原生 native
+必需 Essential|libreoffice-calc|試算表 Spreadsheet|適合 yes|原生 native
+必需 Essential|libreoffice-impress|簡報 Presentation|適合 yes|原生 native
+必需 Essential|okular|PDF 閱讀|適合 yes|原生 native
+必需 Essential|ark|檔案壓縮 Archive|適合 yes|原生 native
+必需 Essential|gwenview|相片 Photos|適合 yes|原生 native
+必需 Essential|vlc|影音播放 Media|適合 yes|原生 native
+必需 Essential|spectacle|截圖 Screenshot|適合 yes|原生 native
+必需 Essential|cups|打印 Printing|適合 yes|原生 native
+必需 Essential|simple-scan|掃描 Scanning|適合 yes|原生 native
+通訊 Comms|thunderbird|電郵 Email|一般 ok|原生 native
+通訊 Comms|firefox-esr|Zoom/Teams/WhatsApp/WeChat/LINE 網頁版 Web|適合 yes|網頁 web (非官方原生)
+選裝 Optional|kdenlive|影片剪輯 Video editing|不適合舊機 no|原生 native
+選裝 Optional|gimp|圖片編輯 Image editing|一般 ok|原生 native
+選裝 Optional|code|程式開發 Development|不適合舊機 no|官方來源 official only
+LIST
+echo "用戶可全選/取消/稍後再裝。安裝只用官方簽署軟件庫，失敗逐項報告。"
+echo "You may select all / none / install later. Official signed repos only."
+if [ "${1:-}" = "--install-essential" ]; then
+  read -r -p "安裝必需包？Install essentials? [y/N] " a; case "$a" in y|Y) sudo apt-get update && sudo apt-get install -y firefox-esr libreoffice-writer libreoffice-calc libreoffice-impress okular ark gwenview vlc spectacle cups simple-scan;; *) echo "稍後再裝 Install later.";; esac
+fi
+echo "端點防護 Endpoint Protection:"
+echo " 1 內置安全中心+防火牆+更新 Built-in (已預裝, 低效能影響)"
+echo " 2 ClamAV 免費/開源掃描選項 (需下載病毒碼, 舊機效能影響, 非即時 EDR)"
+echo " 3 學校/教會/公司自備授權 EDR agent 入口 (需授權+管理主控台, 私隱/遙測由機構政策決定; 不預裝試用版)"

@@ -1,0 +1,34 @@
+#!/bin/bash
+# HKOS Driver Centre / 驅動中心
+# Only installs from signed Debian repositories (main/contrib/non-free/non-free-firmware) and fwupd/LVFS.
+# 絕不下載來歷不明 .deb/腳本。專有驅動需用戶確認。
+set -u
+LOGDIR="$HOME/.local/share/hkos"; mkdir -p "$LOGDIR"
+REPORT="$LOGDIR/driver-report-$(date +%Y%m%d-%H%M%S).txt"
+echo "=== 驅動中心 Driver Centre ===" | tee "$REPORT"
+echo "只會由 Debian 官方簽署軟件庫 / non-free-firmware / fwupd 安裝。" | tee -a "$REPORT"
+echo "Only signed Debian repos / non-free-firmware / fwupd are used. No random downloads." | tee -a "$REPORT"
+hkos-hardware-check 2>&1 | tee -a "$REPORT"
+echo | tee -a "$REPORT"
+# Suggest packages based on detected hardware
+PKGS=""
+lspci -nn 2>/dev/null | grep -qi intel && PKGS="$PKGS firmware-iwlwifi intel-microcode"
+lspci -nn 2>/dev/null | grep -qiE 'realtek' && PKGS="$PKGS firmware-realtek"
+lspci -nn 2>/dev/null | grep -qiE 'broadcom' && PKGS="$PKGS firmware-brcm80211"
+lspci -nn 2>/dev/null | grep -qiE 'qualcomm|atheros' && PKGS="$PKGS firmware-atheros"
+lspci -nn 2>/dev/null | grep -qiE 'amd|radeon' && PKGS="$PKGS firmware-amd-graphics amd64-microcode"
+PKGS=$(echo $PKGS | tr ' ' '\n' | sort -u | tr '\n' ' ')
+if [ -z "$PKGS" ]; then echo "未偵測到需要額外 firmware 的常見硬件 / No extra firmware suggested." | tee -a "$REPORT"; exit 0; fi
+echo "建議安裝 Suggested: $PKGS" | tee -a "$REPORT"
+if [ "${1:-}" != "--yes" ]; then
+  read -r -p "安裝以上官方套件？Install these official packages? [y/N] " ans
+  case "$ans" in y|Y) ;; *) echo "已取消 Cancelled."; exit 0;; esac
+fi
+# Record state for rollback / 記錄以便回退
+dpkg --get-selections > "$LOGDIR/packages-before-$(date +%Y%m%d-%H%M%S).txt" 2>/dev/null || true
+echo "已記錄安裝前狀態 (rollback record saved in $LOGDIR)" | tee -a "$REPORT"
+sudo apt-get update && sudo apt-get install -y $PKGS 2>&1 | tee -a "$REPORT"
+echo "完成。部分 firmware 需要重啟先生效。Done. Some firmware needs a reboot." | tee -a "$REPORT"
+echo "NVIDIA 顯示卡：本系統不會自動強裝專有驅動，以免舊機黑屏；請在驅動中心確認後才安裝 nvidia-driver，並保留安全顯示模式。" | tee -a "$REPORT"
+command -v fwupdmgr >/dev/null && { echo "--- fwupd 韌體檢查 Firmware updates ---" | tee -a "$REPORT"; fwupdmgr get-devices 2>&1 | head -40 | tee -a "$REPORT"; }
+echo "報告 Report: $REPORT"

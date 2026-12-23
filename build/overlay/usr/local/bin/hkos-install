@@ -1,0 +1,8 @@
+#!/bin/sh
+# LionRock OS test installer launcher: uses live-session sudo (passwordless
+# only in Live boot via live-config; not baked into the image).
+sudo mv /etc/fstab /etc/fstab.orig.calamares 2>/dev/null
+xhost +si:localuser:root 2>/dev/null
+sudo env QT_AUTO_SCREEN_SCALE_FACTOR=1 DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" calamares
+xhost -si:localuser:root 2>/dev/null
+sudo mv /etc/fstab.orig.calamares /etc/fstab 2>/dev/null

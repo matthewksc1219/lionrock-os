@@ -1,0 +1,13 @@
+#!/bin/bash
+echo "=== 安全中心 Security Centre ==="
+echo "不可聲稱絕對安全。No system is absolutely secure."
+command -v ufw >/dev/null && sudo ufw status verbose 2>/dev/null || echo "防火牆 Firewall: ufw 已預裝，首次開機啟用（入站預設拒絕）"
+systemctl is-enabled apparmor 2>/dev/null && echo "AppArmor: enabled" || echo "AppArmor: 已預裝方向 / packaged"
+echo "安全更新 Security updates: Debian 簽署軟件庫 + unattended-upgrades 檢查"
+echo "遙測 Telemetry: 預設關閉 off by default"
+echo "未知 .exe/USB: 不自動執行，開啟前警告"
+echo "Wine: 隔離 prefix，不要預設全碟存取"
+echo "帳戶: 最小權限、自動鎖屏；建議密碼管理器 + 雙重認證 2FA"
+echo "備份 Backup: Timeshift 快照 + 外置備份，防勒索；定期測試還原"
+echo "Secure Boot/磁碟加密: 安裝時評估，加密選項由安裝程式提供（待真機驗證）"
+echo "端點防護 Endpoint: 內置安全中心 / ClamAV 免費掃描選項（效能影響）/ 機構自備授權 EDR 入口"

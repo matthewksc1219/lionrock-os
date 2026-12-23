@@ -1,0 +1,6 @@
+#!/bin/bash
+# 舊機模式：關動畫、停索引、減少背景服務
+kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor 0 2>/dev/null || true
+kwriteconfig6 --file kwinrc --group Compositing --key Enabled false 2>/dev/null || true
+balooctl6 disable 2>/dev/null || balooctl disable 2>/dev/null || true
+echo "舊機輕量模式已套用。Old-PC light mode applied."

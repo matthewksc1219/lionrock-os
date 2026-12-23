@@ -1,0 +1,14 @@
+#!/bin/bash
+# 首次開機歡迎精靈 (bilingual, large buttons via kdialog if available)
+if command -v kdialog >/dev/null && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+  choice=$(kdialog --radiolist "歡迎使用獅山 OS LionRock OS 原型\nWelcome — choose your type / 揀用戶類型" \
+    oldpc "一般舊電腦用戶 Old-PC user" on \
+    elderly "長者/簡易模式 Elderly / Simple mode" off \
+    family "家庭/學生 Family / Student" off \
+    school "學校/教會 School / Church" off \
+    office "辦公 Office" off) || exit 0
+  case "$choice" in elderly) hkos-simple-mode;; oldpc) hkos-oldpc-mode;; esac
+  kdialog --msgbox "下一步：\n1. 連接 Wi-Fi（或手機 USB 分享網絡）\n2. 開「驅動中心」檢查硬件\n3. 檢查聲音、打印、輸入法 (Ctrl+Space 切換)\n4. 睇桌面「使用說明」\n\nNext: connect Wi-Fi, open Driver Centre, check sound/printing/input method."
+else
+  echo "歡迎 Welcome"; hkos-hardware-check
+fi

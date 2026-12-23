@@ -1,0 +1,38 @@
+#!/bin/bash
+# HKOS hardware & driver check / 硬件同驅動檢查 (bilingual, read-only)
+RAM_MB=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo)
+CPU=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //')
+ARCH=$(uname -m); CORES=$(nproc)
+DISK=$(df -h / | awk 'NR==2{print $2" total, "$4" free"}')
+if [ "$RAM_MB" -ge 8192 ]; then VERDICT="適合 Suitable (8GB+)"; MODE="標準模式 Standard"
+elif [ "$RAM_MB" -ge 4096 ]; then VERDICT="適合 Suitable (4GB)"; MODE="標準/簡易 Standard/Simple"
+elif [ "$RAM_MB" -ge 1900 ]; then VERDICT="勉強 Marginal (2GB)"; MODE="舊機輕量模式 Old-PC light mode"
+else VERDICT="不適合 Not suitable (<2GB)"; MODE="只建議試用 Live only"; fi
+echo "=== HKOS 硬件檢查 Hardware Check ==="
+echo "CPU: $CPU ($ARCH, $CORES cores)"
+echo "RAM: ${RAM_MB} MB"
+echo "儲存 Storage: $DISK"
+echo "結論 Verdict: $VERDICT"
+echo "建議模式 Recommended mode: $MODE"
+echo
+echo "--- 逐項狀態 Item status ---"
+check(){ if eval "$2" >/dev/null 2>&1; then echo "$1: 正常 OK"; else echo "$1: 未偵測/未測試 Not detected / untested"; fi; }
+check "Wi-Fi/有線網絡 Network" "ls /sys/class/net | grep -v lo | grep -q ."
+check "顯示 Display" "ls /sys/class/drm 2>/dev/null | grep -q card"
+check "音訊 Audio" "ls /proc/asound/cards >/dev/null && grep -q . /proc/asound/cards"
+check "藍牙 Bluetooth" "ls /sys/class/bluetooth 2>/dev/null | grep -q ."
+check "觸控 Touch" "grep -qi touchscreen /proc/bus/input/devices"
+check "筆 Pen/Stylus" "grep -qiE 'stylus|pen|wacom' /proc/bus/input/devices"
+check "相機 Camera" "ls /dev/video* >/dev/null 2>&1"
+check "電池 Battery" "ls /sys/class/power_supply/ 2>/dev/null | grep -qi bat"
+check "打印服務 Printing (CUPS)" "command -v lpstat && lpstat -r"
+echo
+echo "--- PCI/USB 硬件 ID (for driver centre) ---"
+command -v lspci >/dev/null && lspci -nn 2>/dev/null | head -40
+command -v lsusb >/dev/null && lsusb 2>/dev/null | head -20
+echo
+echo "--- 缺失 firmware 提示 Missing firmware hints (kernel log) ---"
+(dmesg 2>/dev/null || journalctl -k --no-pager 2>/dev/null) | grep -iE 'firmware.*(fail|missing|not found)|failed to load' | head -20 || echo "未見缺失提示 / none seen (may need root to read log)"
+echo
+echo "下一步 Next: 開「驅動中心 Driver Centre」自動由 Debian 官方簽署軟件庫修復。"
+echo "注意 Note: Windows .exe/.inf 驅動一般不能用於 Linux；本系統用 Linux kernel 驅動 + firmware + 官方軟件庫。"

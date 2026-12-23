@@ -1,0 +1,5 @@
+#!/bin/bash
+# 簡易模式：大字體、減少動畫 (Plasma settings, per-user)
+kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor 0 2>/dev/null || kwriteconfig5 --file kdeglobals --group KDE --key AnimationDurationFactor 0 2>/dev/null || true
+kwriteconfig6 --file kdeglobals --group General --key font "Noto Sans CJK HK,14,-1,5,50,0,0,0,0,0" 2>/dev/null || true
+echo "簡易模式已套用（大字體、減少動畫）。重新登入後完全生效。Simple mode applied; re-login for full effect."

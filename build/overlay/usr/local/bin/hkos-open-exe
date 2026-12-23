@@ -1,0 +1,7 @@
+#!/bin/bash
+# Open a Windows .exe/.msi with Wine, with anti-scam warning / 防騙提示
+f="$1"
+if command -v kdialog >/dev/null; then
+  kdialog --warningyesno "即將用 Wine 開啟 Windows 程式：\n$f\n\n請確認來源可信。不要輸入密碼/驗證碼俾陌生人。\nOpen this Windows program with Wine? Only continue if you trust its source." || exit 0
+fi
+exec wine "$f"
