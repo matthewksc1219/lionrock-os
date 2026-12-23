@@ -6,7 +6,7 @@
 *.vmdk
 
 # Build artefacts
-build/
+/build-output/
 out/
 *.deb
 *.rpm
