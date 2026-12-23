@@ -33,7 +33,10 @@ sudo apt-get install -y -qq debootstrap squashfs-tools xorriso grub-pc-bin \
 log "debootstrap Debian trixie amd64"
 mkdir -p "$WORK" "$DIST"
 sudo rm -rf "$CHROOT" "$ISO_DIR"
-sudo debootstrap --arch=amd64 \
+# ca-certificates must be in the base: overlay apt sources are https, and
+# without CA certs the first chroot apt-get update fails SSL verification
+# (CI run 51308941054: no package lists -> wine32:i386 not locatable).
+sudo debootstrap --arch=amd64 --include=ca-certificates \
   --components=main,contrib,non-free,non-free-firmware \
   trixie "$CHROOT" "$MIRROR"
 
