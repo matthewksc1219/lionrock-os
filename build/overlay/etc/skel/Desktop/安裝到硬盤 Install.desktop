@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=安裝到硬盤 Install to Hard Disk
+Name[zh_HK]=安裝到硬盤
+Name[en]=Install to Hard Disk
+Comment=Calamares installer (test version, backup first)
+Exec=hkos-install
+Icon=calamares
+Terminal=false
+Categories=System;

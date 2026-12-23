@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=相片 Photos
+Exec=gwenview
+Icon=gwenview
+Terminal=false

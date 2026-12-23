@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=檔案 Files
+Exec=dolphin
+Icon=system-file-manager
+Terminal=false

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=試算表 Spreadsheet
+Exec=libreoffice --calc
+Icon=libreoffice-calc
+Terminal=false

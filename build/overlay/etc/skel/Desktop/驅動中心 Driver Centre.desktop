@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=驅動中心 Driver Centre
+Exec=hkos-driver-centre
+Icon=preferences-system
+Terminal=false

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=打印設定 Printing
+Exec=systemsettings kcm_printer_manager
+Icon=printer
+Terminal=false

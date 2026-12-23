@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=開始使用 Start Here
+Exec=hkos-welcome
+Icon=start-here
+Terminal=false

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=使用說明 Help
+Exec=xdg-open /usr/share/hkos/help.html
+Icon=help-contents
+Terminal=false

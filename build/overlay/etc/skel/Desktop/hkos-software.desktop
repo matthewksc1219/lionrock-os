@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=必裝軟件清單 Software Checklist
+Comment=裝機後選擇必裝軟件 Choose essential software
+Exec=hkos-software-checklist
+Icon=system-software-install
+Categories=System;
+Terminal=true
