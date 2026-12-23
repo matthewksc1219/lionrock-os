@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=驅動中心 Driver Centre
+Comment=檢查及修復驅動 Check & fix drivers
+Exec=hkos-driver-centre
+Icon=preferences-system
+Categories=Utility;
+Terminal=true

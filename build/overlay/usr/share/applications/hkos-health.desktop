@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=硬件健康檢查 Health Check
+Comment=SSD/電池/溫度/RAM
+Exec=hkos-health-check
+Icon=utilities-system-monitor
+Categories=Utility;
+Terminal=true

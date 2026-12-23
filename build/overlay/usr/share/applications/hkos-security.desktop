@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=安全中心 Security Centre
+Exec=hkos-security-centre
+Icon=security-high
+Categories=System;
+Terminal=true

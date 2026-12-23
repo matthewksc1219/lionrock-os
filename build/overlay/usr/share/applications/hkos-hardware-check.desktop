@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=硬件檢查 Hardware Check
+Comment=適合/勉強/不適合 verdict
+Exec=hkos-hardware-check
+Icon=computer
+Categories=Utility;
+Terminal=true

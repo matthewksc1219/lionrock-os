@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=開始使用 Start Here
+Comment=首次設定精靈 First-run wizard
+Exec=hkos-welcome
+Icon=start-here
+Categories=Utility;
+Terminal=true

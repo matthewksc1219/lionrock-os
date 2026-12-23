@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=使用說明 Help (中英)
+Comment=離線說明 Offline help
+Exec=xdg-open /usr/share/hkos/help.html
+Icon=help-contents
+Categories=Utility;
+Terminal=true

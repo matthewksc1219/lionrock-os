@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Windows 軟件相容中心 Compatibility Centre
+Comment=原生/網頁/Wine 判斷
+Exec=hkos-compat-centre
+Icon=wine
+Categories=Utility;
+Terminal=true

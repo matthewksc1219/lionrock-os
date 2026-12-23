@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=用 Wine 開 Windows 程式 Open with Wine
+Exec=hkos-open-exe %f
+Icon=wine
+MimeType=application/x-ms-dos-executable;application/x-msi;application/vnd.microsoft.portable-executable;
+Categories=Utility;
